@@ -1,0 +1,93 @@
+month,oem,segment,domestic_wholesale,source_url,notes
+2025-01,Maruti Suzuki,PV,173599,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,YoY column; Hyundai back-calculated from 9.45% YoY
+2025-01,Tata Motors PV,PV,48075,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,YoY column; Hyundai back-calculated from 9.45% YoY
+2025-01,M&M,PV,50659,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,YoY column; Hyundai back-calculated from 9.45% YoY
+2025-01,Hyundai India,PV,54003,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,YoY column; Hyundai back-calculated from 9.45% YoY
+2025-02,Maruti Suzuki,PV,160791,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,YoY column
+2025-02,Tata Motors PV,PV,46437,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,YoY column
+2025-02,M&M,PV,50420,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,YoY column
+2025-02,Hyundai India,PV,47727,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,YoY column
+2025-03,Maruti Suzuki,PV,150743,https://www.outlookbusiness.com/corporate/maruti-hyundai-see-dip-in-march-vehicle-sales-suvs-drive-up-tata-motors-mms-volumes,Maruti/Hyundai per company; Tata/M&M ESTIMATE back-calculated from YoY %
+2025-03,Tata Motors PV,PV,51600,https://www.outlookbusiness.com/corporate/maruti-hyundai-see-dip-in-march-vehicle-sales-suvs-drive-up-tata-motors-mms-volumes,Maruti/Hyundai per company; Tata/M&M ESTIMATE back-calculated from YoY %
+2025-03,M&M,PV,48100,https://www.outlookbusiness.com/corporate/maruti-hyundai-see-dip-in-march-vehicle-sales-suvs-drive-up-tata-motors-mms-volumes,Maruti/Hyundai per company; Tata/M&M ESTIMATE back-calculated from YoY %
+2025-03,Hyundai India,PV,51820,https://www.outlookbusiness.com/corporate/maruti-hyundai-see-dip-in-march-vehicle-sales-suvs-drive-up-tata-motors-mms-volumes,Maruti/Hyundai per company; Tata/M&M ESTIMATE back-calculated from YoY %
+2025-04,Maruti Suzuki,PV,138700,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,ESTIMATE: back-calculated from published YoY %
+2025-04,Tata Motors PV,PV,45200,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,ESTIMATE: back-calculated from published YoY %
+2025-04,M&M,PV,52350,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,ESTIMATE: back-calculated from published YoY %
+2025-04,Hyundai India,PV,44360,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,ESTIMATE: back-calculated from published YoY %
+2025-05,Maruti Suzuki,PV,135962,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,YoY column
+2025-05,Tata Motors PV,PV,41557,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,YoY column
+2025-05,M&M,PV,52431,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,YoY column
+2025-05,Hyundai India,PV,43861,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,YoY column
+2025-06,Maruti Suzuki,PV,118906,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,YoY column
+2025-06,Tata Motors PV,PV,37083,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,YoY column
+2025-06,M&M,PV,41108,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,YoY column
+2025-06,Hyundai India,PV,44024,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,YoY column
+2025-07,Maruti Suzuki,PV,137776,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,YoY column
+2025-07,Tata Motors PV,PV,39521,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,YoY column
+2025-07,M&M,PV,49871,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,YoY column
+2025-07,Hyundai India,PV,43973,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,YoY column
+2025-08,Maruti Suzuki,PV,131278,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,YoY column
+2025-08,Tata Motors PV,PV,41001,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,YoY column
+2025-08,M&M,PV,39399,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,YoY column
+2025-08,Hyundai India,PV,44001,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,YoY column
+2025-09,Maruti Suzuki,PV,132821,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,YoY column
+2025-09,Tata Motors PV,PV,59667,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,YoY column
+2025-09,M&M,PV,56233,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,YoY column
+2025-09,Hyundai India,PV,51547,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,YoY column
+2025-10,Maruti Suzuki,PV,176318,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,YoY column
+2025-10,Tata Motors PV,PV,61134,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,YoY column
+2025-10,M&M,PV,71624,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,YoY column
+2025-10,Hyundai India,PV,53792,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,YoY column
+2025-11,Maruti Suzuki,PV,170971,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,YoY column
+2025-11,Tata Motors PV,PV,57436,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,YoY column
+2025-11,M&M,PV,56336,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,YoY column
+2025-11,Hyundai India,PV,50340,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,YoY column
+2025-12,Maruti Suzuki,PV,178646,https://www.drivespark.com/four-wheelers/2026/top-10-carmakers-december-2025-retail-sales-report-080808.html,dispatch figures (company releases)
+2025-12,Tata Motors PV,PV,50046,https://www.drivespark.com/four-wheelers/2026/top-10-carmakers-december-2025-retail-sales-report-080808.html,dispatch figures (company releases)
+2025-12,M&M,PV,50946,https://www.drivespark.com/four-wheelers/2026/top-10-carmakers-december-2025-retail-sales-report-080808.html,dispatch figures (company releases)
+2025-12,Hyundai India,PV,42416,https://www.drivespark.com/four-wheelers/2026/top-10-carmakers-december-2025-retail-sales-report-080808.html,dispatch figures (company releases)
+2026-01,Maruti Suzuki,PV,174529,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,
+2026-01,Tata Motors PV,PV,70222,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,
+2026-01,M&M,PV,63510,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,
+2026-01,Hyundai India,PV,59107,https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm,
+2026-02,Maruti Suzuki,PV,161000,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,"Maruti per company (161,000)"
+2026-02,Tata Motors PV,PV,62329,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,"Maruti per company (161,000)"
+2026-02,M&M,PV,60018,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,"Maruti per company (161,000)"
+2026-02,Hyundai India,PV,52407,https://www.cardekho.com/india-car-news/indian-car-brands-dominated-february-2026-sales-check-out-the-top-10-selling-brands-during-the-month-35725.htm,"Maruti per company (161,000)"
+2026-03,Maruti Suzuki,PV,166219,https://www.autopunditz.com/post/india-car-sales-march-2026-snapshot,
+2026-03,Tata Motors PV,PV,66192,https://www.autopunditz.com/post/india-car-sales-march-2026-snapshot,
+2026-03,M&M,PV,60272,https://www.autopunditz.com/post/india-car-sales-march-2026-snapshot,
+2026-03,Hyundai India,PV,55064,https://www.autopunditz.com/post/india-car-sales-march-2026-snapshot,
+2026-04,Maruti Suzuki,PV,187704,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,
+2026-04,Tata Motors PV,PV,59000,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,
+2026-04,M&M,PV,56331,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,
+2026-04,Hyundai India,PV,51902,https://www.autopunditz.com/post/car-sales-india-april-2026-analysis,
+2026-05,Maruti Suzuki,PV,190337,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,
+2026-05,Tata Motors PV,PV,59090,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,
+2026-05,M&M,PV,58021,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,
+2026-05,Hyundai India,PV,47837,https://www.autopunditz.com/post/india-car-sales-may-2026-oem-wise-analysis,
+2026-06,Maruti Suzuki,PV,147187,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,
+2026-06,Tata Motors PV,PV,62076,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,
+2026-06,M&M,PV,60393,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,
+2026-06,Hyundai India,PV,39635,https://www.autopunditz.com/post/car-sales-snapshot-june-2026,
+2026-07,Maruti Suzuki,PV,196203,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,
+2026-07,Tata Motors PV,PV,62611,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,
+2026-07,M&M,PV,60048,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,
+2026-07,Hyundai India,PV,54210,https://www.autopunditz.com/post/india-car-sales-july-2026-maruti-tata-mahindra,
+2026-08,Maruti Suzuki,PV,176971,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,
+2026-08,Tata Motors PV,PV,65253,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,
+2026-08,M&M,PV,59257,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,
+2026-08,Hyundai India,PV,54396,https://www.autopunditz.com/post/india-car-sales-snapshot-august-2026,
+2026-09,Maruti Suzuki,PV,181838,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,Tata/Hyundai cross-checked vs company releases
+2026-09,Tata Motors PV,PV,68810,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,Tata/Hyundai cross-checked vs company releases
+2026-09,M&M,PV,64092,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,Tata/Hyundai cross-checked vs company releases
+2026-09,Hyundai India,PV,57166,https://www.autopunditz.com/post/india-car-sales-september-2026-oem-wise-dispatches,Tata/Hyundai cross-checked vs company releases
+2026-10,Maruti Suzuki,PV,212384,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,
+2026-10,Tata Motors PV,PV,73894,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,
+2026-10,M&M,PV,73338,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,
+2026-10,Hyundai India,PV,62799,https://www.autopunditz.com/post/october-2026-car-sales-india-maruti-tata-mahindra-kia,
+2026-11,Maruti Suzuki,PV,189123,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,
+2026-11,Tata Motors PV,PV,60358,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,
+2026-11,M&M,PV,56424,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,
+2026-11,Hyundai India,PV,51850,https://www.autopunditz.com/post/car-sales-november-2026-maruti-suzuki-dominates-tata-retains-no-2-as-industry-grows-6-yoy,

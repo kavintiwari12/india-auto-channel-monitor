@@ -1,0 +1,12 @@
+pattern,oem,segment,verified,notes
+MARUTI SUZUKI,Maruti Suzuki,PV,no,Check the exact VAHAN maker name; exclude contract-made vehicles sold under another brand
+HYUNDAI MOTOR INDIA,Hyundai India,PV,no,
+MAHINDRA & MAHINDRA,M&M,PV,no,PV file must be filtered to passenger classes or tractors/LCVs will leak in
+MAHINDRA ELECTRIC AUTOMOBILE,M&M,PV,no,EV subsidiary; confirm the name exists on VAHAN
+TATA MOTORS PASSENGER,Tata Motors PV,PV,no,
+TATA PASSENGER ELECTRIC,Tata Motors PV,PV,no,EV subsidiary
+HERO MOTOCORP,Hero MotoCorp,2W,no,
+BAJAJ AUTO,Bajaj Auto,2W,no,Check whether Chetak EVs appear under a separate maker name
+TVS MOTOR,TVS Motor,2W,no,
+ROYAL-ENFIELD,Eicher (Royal Enfield),2W,no,VAHAN may spell this with or without the hyphen; check unmapped_makers.csv
+ROYAL ENFIELD,Eicher (Royal Enfield),2W,no,

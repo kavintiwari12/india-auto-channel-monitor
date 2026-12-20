@@ -1,0 +1,8 @@
+month,segment,fada_retail,inventory_days_low,inventory_days_high,source_url,vahan_industry,vahan_vs_fada_pct
+2025-09,PV,,60,60,https://www.icra.in/Research/ViewResearchReport/6855,321388,
+2026-02,PV,,27,29,https://www.icra.in/Research/ViewResearchReport/6855,415427,
+2026-03,PV,,28,28,https://www.autocarpro.in/news/indian-auto-industry-concludes-fy26-at-historic-highs-as-march-shipments-surge-132105,469021,
+2026-07,PV,416555.0,33,35,https://www.autocarpro.in/news/fada-passenger-vehicle-retails-cross-4-lakh-units-as-stock-levels-rise-133952,428036,2.756178655879782
+2026-08,PV,,38,40,https://www.fada.in (August 2026 release),415712,
+2026-10,PV,507768.0,43,45,https://www.autocarpro.in/analysis-sales/passenger-vehicle-retail-sales-fall-1423-percent-to-508-lakh-in-october-fada-135776,520926,2.5913409273526478
+2026-11,PV,473673.0,41,43,https://www.moneylife.in/article/indias-auto-retail-sales-hit-record-4172-lakh-in-november-2026-sales-cross-3-crore-mark/82372.html,481177,1.5842152708725132

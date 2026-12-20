@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India auto channel-inventory monitor</title>
+<meta name="claude:search" content="An independent research dashboard comparing Indian carmakers' factory dispatches with VAHAN vehicle registrations to estimate how much stock has been pushed into dealer networks. It shows paired bars, monthly line and gap charts by manufacturer, an early December read, method notes and sources on a dark navy page. Similar to a sell-side auto channel check or dealer inventory tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c44;--line:#26326a;--ink:#eef1ff;--mute:#a9b2dd;--a:#f7e463;--w:#e8452c;--r:#4fc1c6;--old:#5f6a9e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding-block:40px;border-top:1px solid var(--line)}
+p{max-width:70ch}
+a{color:var(--r)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}
+button{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--a);color:#0b1433;border-color:var(--a);font-weight:700}
+button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-block:44px 36px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:22ch}
+.hero .lede{font-size:18px;color:var(--mute);margin:16px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .n{font:800 40px/1 "Red Hat Display",sans-serif;color:var(--a)}
+.kpi .o{font-weight:700;margin-bottom:6px}
+.kpi .s{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<header class="wrap hero">
+  <p class="mute small" style="margin:0 0 10px">India passenger vehicles · channel check · data to November 2026, pulled 20 December 2026</p>
+  <h1>India's big four carmakers have shipped more cars than buyers registered since June, and Tata leads the build.</h1>
+  <p class="lede">From June to November 2026, factory dispatches ran ahead of VAHAN registrations at all four. In the same months of 2025, three of the four drew dealer stock down and Mahindra added about half as much as now. Dealers head into the weak December–January registration season heavier than a year ago.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<style>
+.pairs{display:grid;gap:18px;margin-top:22px}
+.pair .lab{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:6px}
+.track{position:relative;height:26px;margin:4px 0}
+.track .zero{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
+.bar{position:absolute;top:0;height:100%;border-radius:4px}
+.bar span{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="wrap" id="build">
+  <h2 style="font-size:28px">Stock pushed into dealers, June to November</h2>
+  <p class="mute">Factory dispatches minus registrations over the six months, shown as days of that maker's average registrations. Above zero means the maker shipped more than buyers took.</p>
+  <div class="legend"><span><i style="background:var(--a)"></i>Jun–Nov 2026</span><span><i style="background:var(--old)"></i>Jun–Nov 2025</span></div>
+  <div class="pairs" id="pairs"></div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0b1433;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+</style>
+<section class="wrap" id="monthly">
+  <h2 style="font-size:28px">Month by month: dispatches against registrations</h2>
+  <p class="mute">Pick a maker. Point at the chart for the month's numbers.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Carmaker"></div>
+  <div class="grid2">
+    <div>
+      <h3 style="font-size:18px" id="lineTitle">Units per month</h3>
+      <div class="legend"><span><i style="background:var(--w)"></i>Dispatches to dealers</span><span><i style="background:var(--r)"></i>VAHAN registrations</span></div>
+      <div class="chart" id="line"><svg></svg><div class="tip"></div></div>
+    </div>
+    <div>
+      <h3 style="font-size:18px">Monthly gap: dispatches minus registrations</h3>
+      <div class="legend"><span><i style="background:var(--w)"></i>Stock added</span><span><i style="background:var(--r)"></i>Stock drawn down</span></div>
+      <div class="chart" id="gap"><svg></svg><div class="tip"></div></div>
+    </div>
+  </div>
+  <p class="mute small">Registrations bunch up in January and October to November each year, as buyers time registration for the new calendar year and the festive season. Single months are noisy, so read the six-month totals above.</p>
+</section>
+
+<style>
+.dec td:last-child,.dec th:last-child{color:var(--a)}
+</style>
+<section class="wrap" id="december">
+  <h2 style="font-size:28px">Early December read</h2>
+  <p>December registrations have slowed at every maker, sharpest at Tata. Daily registrations in the first 19 days of December are compared with the November average and with last year's December-over-November change.</p>
+  <div class="scroll"><table class="dec"><thead><tr><th>Maker</th><th>Nov 2026 per day</th><th>1–19 Dec 2026 per day</th><th>Change</th><th>Same change, 2025</th></tr></thead><tbody id="decBody"></tbody></table></div>
+  <p class="mute small">Partial month: registrations from the last few days are still being posted, so every December figure here is likely understated. Read it as a direction, not a level.</p>
+</section>
+
+<style>
+.call{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.call div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.call h3{font-size:19px;margin-bottom:8px;color:var(--a)}
+.call div:nth-child(2) h3{color:var(--r)}
+.call div:nth-child(3) h3{color:var(--ink)}
+</style>
+<section class="wrap" id="view">
+  <h2 style="font-size:28px">What I expect next, and what would prove me wrong</h2>
+  <div class="call" style="margin-top:18px">
+    <div><h3>Expectation</h3><p>Tata carries the largest build, about <b id="tataUnits"></b> units or <b id="tataDays"></b> days of its registrations since June. I expect its January–March 2027 dispatches to run at or below registrations while dealers work that stock down, with heavier discounting the likely tool.</p></div>
+    <div><h3>What would prove me wrong</h3><p>If Tata's VAHAN registrations for December and January together exceed its dispatches by more than the build, the stock has cleared through demand and the risk is gone. A strong January registration month, which happens most years, would point that way.</p></div>
+    <div><h3>What to watch</h3><p>OEM dispatch filings on 1 January and 1 February, VAHAN registrations for the same months, and FADA's dealer inventory days in its early-January release. FADA put passenger vehicle stock at about 41–43 days in November, against its 21-day benchmark.</p></div>
+  </div>
+  <p class="mute small">Independent analysis of public data for learning and discussion. It is not investment advice or a recommendation on any security.</p>
+</section>
+
+<style>
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 32px}
+.method h3{font-size:17px;margin:14px 0 4px}
+.method p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<section class="wrap" id="method">
+  <h2 style="font-size:28px">Method and checks</h2>
+  <div class="method">
+    <div><h3>Registrations</h3><p>VAHAN dashboard, maker-wise by month, all 36 states and union territories (Telangana is now included). Classes: motor car, motor cab, maxi cab. Tata and Mahindra include their EV subsidiaries.</p></div>
+    <div><h3>Dispatches</h3><p>Each maker's domestic passenger vehicle dispatches as published monthly: exports, light commercial vehicles and supplies to other carmakers excluded.</p></div>
+    <div><h3>Coverage check</h3><p>Industry VAHAN totals with these classes land within 1.6–2.8% of FADA's published retail for July, October and November 2026.</p></div>
+    <div><h3>Direction check</h3><p>Combined across the four makers, the build falls from September 2025 to February 2026 and rises into October 2026, as FADA's dealer surveys did. The size is about half to two-thirds of FADA's survey estimate, so treat days as relative, not absolute.</p></div>
+    <div><h3>Estimates</h3><p>Tata and Mahindra for March 2025 and all four makers for April 2025 are back-calculated from published growth rates. They sit outside the June–November windows used for the headline.</p></div>
+    <div><h3>Conflicting sources</h3><p>Where secondary sites disagreed, as for September 2026, the maker's own release decided the number.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="data">
+  <h2 style="font-size:28px">The numbers</h2>
+  <p class="mute">June–November totals by maker.</p>
+  <div class="scroll"><table><thead><tr><th>Maker</th><th>Dispatches 2026</th><th>Registrations 2026</th><th>Gap 2026</th><th>Days 2026</th><th>Days 2025</th></tr></thead><tbody id="tbl"></tbody></table></div>
+  <h3 style="font-size:17px;margin:24px 0 6px">Sources</h3>
+  <ul class="small mute">
+    <li>Registrations: <a href="https://vahan.parivahan.gov.in/vahan4dashboard/">VAHAN dashboard, Ministry of Road Transport and Highways</a>, pulled 20 December 2026.</li>
+    <li>Dispatches: monthly OEM-wise tables from <a href="https://www.autopunditz.com/">AutoPunditz</a>, checked against company releases where sources disagreed. January–February figures from <a href="https://www.cardekho.com/india-car-news/maruti-tops-despite-losing-a-chunk-of-market-share-tata-motors-overtakes-mahindra-in-january-2026-car-sales-35624.htm">CarDekho</a>; December 2025 from <a href="https://www.drivespark.com/four-wheelers/2026/top-10-carmakers-december-2025-retail-sales-report-080808.html">DriveSpark</a>.</li>
+    <li>Dealer inventory days: FADA monthly releases, as reported by <a href="https://www.moneylife.in/article/indias-auto-retail-sales-hit-record-4172-lakh-in-november-2026-sales-cross-3-crore-mark/82372.html">Moneylife</a> and <a href="https://www.autocarpro.in/analysis-sales/passenger-vehicle-retail-sales-fall-1423-percent-to-508-lakh-in-october-fada-135776">Autocar Professional</a>.</li>
+  </ul>
+</section>
+
+<script>
+{
+const D={"months":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"oems":{"Hyundai India":{"w":[54003,47727,51820,44360,43861,44024,43973,44001,51547,53792,50340,42416,59107,52407,55064,51902,47837,39635,54210,54396,57166,62799,51850],"r":[64084,40791,45432,46913,40941,40709,45229,44759,38156,69436,52701,50913,69610,48279,51828,49665,47314,45252,48938,48227,51575,59354,57611]},"M&M":{"w":[50659,50420,48100,52350,52431,41108,49871,39399,56233,71624,56336,50946,63510,60018,60272,56331,58021,60393,60048,59257,64092,73338,56424],"r":[56491,43419,50386,52929,47240,44030,45223,46971,41014,73250,58929,51307,67455,57643,67243,59554,54032,56938,58520,53119,60168,67816,65700]},"Maruti Suzuki":{"w":[173599,160791,150743,138700,135962,118906,137776,131278,132821,176318,170971,178646,174529,161000,166219,187704,190337,147187,196203,176971,181838,212384,189123],"r":[221391,124342,138302,145421,123596,122671,135116,134387,129948,249400,164507,156732,225978,161804,180611,164156,168583,171925,165209,169317,173304,215823,192754]},"Tata Motors PV":{"w":[48075,46437,51600,45200,41557,37083,39521,41001,59667,61134,57436,50046,70222,62329,66192,59000,59090,62076,62611,65253,68810,73894,60358],"r":[57668,40494,50783,46419,38756,36568,41479,40121,43754,79052,56695,55409,68138,59127,68939,59395,55781,57229,58469,58274,57935,74489,67367]}}};
+// Registrations in December, VAHAN, pulled 20 Dec 2026: first 19 days of Dec 2026, full Dec 2025
+const DEC={"Tata Motors PV":{d26:32300,d25:55409},"Maruti Suzuki":{d26:104940,d25:156732},"M&M":{d26:34994,d25:51307},"Hyundai India":{d26:33210,d25:50913}};
+const order=["Tata Motors PV","M&M","Hyundai India","Maruti Suzuki"];
+const fmt=n=>Math.round(n).toLocaleString("en-IN");
+const sgn=n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(1);
+const dim=m=>{const[y,mo]=m.split("-").map(Number);return new Date(y,mo,0).getDate()};
+const win=(o,a,b)=>{let w=0,r=0,days=0;D.months.forEach((m,i)=>{if(m>=a&&m<=b){w+=D.oems[o].w[i];r+=D.oems[o].r[i];days+=dim(m)}});const gap=w-r;return{w,r,gap,days:gap/(r/days)}};
+const S={};order.forEach(o=>S[o]={n:win(o,"2026-06","2026-11"),p:win(o,"2025-06","2025-11")});
+
+document.getElementById("kpis").innerHTML=order.map(o=>`<div class="kpi"><div class="o">${o}</div><div class="n">${sgn(S[o].n.days)} days</div><div class="s">${fmt(S[o].n.gap)} units added, Jun–Nov 2026<br>Same months 2025: ${sgn(S[o].p.days)} days</div></div>`).join("");
+
+const mx=Math.max(...order.flatMap(o=>[Math.abs(S[o].n.days),Math.abs(S[o].p.days)]))*1.15;
+const pos=v=>50+v/mx*50;
+const bar=(v,c)=>{const l=Math.min(pos(0),pos(v)),wd=Math.abs(pos(v)-pos(0));const lab=v>=0?`left:calc(100% + 6px)`:`right:calc(100% + 6px)`;return `<div class="bar" style="left:${l}%;width:${wd}%;background:${c}"><span style="${lab};color:var(--ink)">${sgn(v)} d</span></div>`};
+document.getElementById("pairs").innerHTML=order.map(o=>`<div class="pair"><div class="lab"><span>${o}</span><span class="mute small">${fmt(S[o].n.gap)} units in 2026</span></div><div class="track">${bar(S[o].n.days,"var(--a)")}<div class="zero" style="left:50%"></div></div><div class="track">${bar(S[o].p.days,"var(--old)")}<div class="zero" style="left:50%"></div></div></div>`).join("");
+
+document.getElementById("tbl").innerHTML=order.map(o=>`<tr><td>${o}</td><td>${fmt(S[o].n.w)}</td><td>${fmt(S[o].n.r)}</td><td>${fmt(S[o].n.gap)}</td><td>${sgn(S[o].n.days)}</td><td>${sgn(S[o].p.days)}</td></tr>`).join("");
+document.getElementById("tataUnits").textContent=fmt(S["Tata Motors PV"].n.gap);
+document.getElementById("tataDays").textContent=S["Tata Motors PV"].n.days.toFixed(1);
+
+const iN=D.months.indexOf("2026-11"),iN25=D.months.indexOf("2025-11");
+document.getElementById("decBody").innerHTML=order.map(o=>{const n26=D.oems[o].r[iN]/30,d26=DEC[o].d26/19,n25=D.oems[o].r[iN25]/30,d25=DEC[o].d25/31;return `<tr><td>${o}</td><td>${fmt(n26)}</td><td>${fmt(d26)}</td><td>${sgn((d26/n26-1)*100)}%</td><td>${sgn((d25/n25-1)*100)}%</td></tr>`}).join("");
+
+let cur="Tata Motors PV";
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=order.map(o=>`<button type="button" data-o="${o}" aria-pressed="${o===cur}">${o}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.o;tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.o===cur));draw()});
+
+const NS="http://www.w3.org/2000/svg";
+const lab=m=>{const[y,mo]=m.split("-");return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mo-1]+" "+y.slice(2)};
+function frame(id){const box=document.getElementById(id),svg=box.querySelector("svg"),tip=box.querySelector(".tip");const W=box.clientWidth||600,H=Math.max(240,Math.min(340,W*0.62));svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);svg.innerHTML="";return{box,svg,tip,W,H,L:54,R:12,T:12,B:30}}
+function el(svg,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+function axis(f,y0,y1,ticks,fx){const{svg,W,L,R}=f;ticks.forEach(v=>{const y=fx(v);el(svg,"line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"#26326a"});const t=el(svg,"text",{x:L-8,y:y+4,"text-anchor":"end",fill:"#a9b2dd","font-size":12});t.textContent=(Math.abs(v)>=1000?(v/1000).toFixed(0)+"k":v)})}
+function xlabels(f,xs){const{svg,H}=f;D.months.forEach((m,i)=>{if(m.endsWith("-01")||m.endsWith("-07")){const t=el(svg,"text",{x:xs(i),y:H-8,"text-anchor":"middle",fill:"#a9b2dd","font-size":12});t.textContent=lab(m)}})}
+function nice(mn,mx){const span=mx-mn,st=Math.pow(10,Math.floor(Math.log10(span/4)));const s=[1,2,2.5,5,10].map(k=>k*st).find(k=>span/k<=5);const a=Math.floor(mn/s)*s,b=Math.ceil(mx/s)*s;const t=[];for(let v=a;v<=b+1e-9;v+=s)t.push(v);return{a,b,t}}
+function hover(f,xs,html){const{svg,tip,box,W,L,R,T,H,B}=f;const guide=el(svg,"line",{y1:T,y2:H-B,stroke:"#a9b2dd","stroke-dasharray":"3 3",opacity:0});const hit=el(svg,"rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});
+ const show=e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*(W/r.width);let i=Math.round((px-L)/((W-L-R)/(D.months.length-1)));i=Math.max(0,Math.min(D.months.length-1,i));guide.setAttribute("x1",xs(i));guide.setAttribute("x2",xs(i));guide.setAttribute("opacity",1);tip.innerHTML=html(i);tip.style.opacity=1;const tx=xs(i)*(r.width/W);tip.style.left=Math.min(Math.max(0,tx-tip.offsetWidth/2),box.clientWidth-tip.offsetWidth)+"px";tip.style.top="0px"};
+ hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;guide.setAttribute("opacity",0)})}
+
+function drawLine(){const f=frame("line"),o=D.oems[cur];const all=o.w.concat(o.r);const n=nice(Math.min(...all)*0.9,Math.max(...all)*1.03);
+ const xs=i=>f.L+i*(f.W-f.L-f.R)/(D.months.length-1),ys=v=>f.T+(n.b-v)/(n.b-n.a)*(f.H-f.T-f.B);
+ axis(f,n.a,n.b,n.t,ys);xlabels(f,xs);
+ [["w","#e8452c"],["r","#4fc1c6"]].forEach(([k,c])=>el(f.svg,"path",{d:o[k].map((v,i)=>(i?"L":"M")+xs(i)+" "+ys(v)).join(""),fill:"none",stroke:c,"stroke-width":2.5,"stroke-linejoin":"round"}));
+ hover(f,xs,i=>`<b>${lab(D.months[i])}</b><br>Dispatches ${fmt(o.w[i])}<br>Registrations ${fmt(o.r[i])}`);
+ document.getElementById("lineTitle").textContent=cur+": units per month"}
+
+function drawGap(){const f=frame("gap"),o=D.oems[cur];const g=o.w.map((v,i)=>v-o.r[i]);const m=Math.max(...g.map(Math.abs))*1.1;const n=nice(-m,m);
+ const step=(f.W-f.L-f.R)/D.months.length,xs=i=>f.L+step*(i+.5),ys=v=>f.T+(n.b-v)/(n.b-n.a)*(f.H-f.T-f.B);
+ axis(f,n.a,n.b,n.t,ys);xlabels(f,xs);
+ g.forEach((v,i)=>{const y=Math.min(ys(0),ys(v)),h=Math.abs(ys(v)-ys(0));el(f.svg,"rect",{x:xs(i)-step*0.38,width:step*0.76,y,height:Math.max(h,1),rx:2,fill:v>=0?"#e8452c":"#4fc1c6"})});
+ el(f.svg,"line",{x1:f.L,x2:f.W-f.R,y1:ys(0),y2:ys(0),stroke:"#a9b2dd"});
+ hover(f,xs,i=>`<b>${lab(D.months[i])}</b><br>Gap ${g[i]>=0?"+":"−"}${fmt(Math.abs(g[i]))} units`)}
+
+function draw(){drawLine();drawGap()}
+draw();
+const ro=new ResizeObserver(()=>draw());ro.observe(document.getElementById("line"));
+}
+</script>
+</body>
+</html>

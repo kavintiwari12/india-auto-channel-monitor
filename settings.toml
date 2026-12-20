@@ -1,0 +1,26 @@
+# Auto Channel-Inventory Monitor: settings
+# Every number here is an assumption. Log any change in ASSUMPTIONS.md with the date and reason.
+
+# First month of the analysis. Inventory build is measured relative to this month.
+base_month = "2025-01"
+
+# Segments you track. Must match the <SEGMENT> part of your VAHAN file names
+# and the "segment" column in wholesale.csv / maker_map.csv.
+segments = ["PV"]
+
+# Months used for the rolling averages (smooths month-end registration timing).
+rolling_months = 3
+
+# VAHAN gross-up factor per segment. VAHAN does not cover every state (Telangana is the
+# known gap), so retail_adj = VAHAN registrations x factor.
+# Leave at 1.0 until you run:  python src/build.py --calibrate PV 2025-04 2026-03
+[coverage_factor]
+PV = 1.0
+2W = 1.0
+
+# A month is flagged when BOTH are true:
+#   rolling wholesale / rolling retail  >  ratio_threshold
+#   inventory build since base (days)  >  build_days_threshold
+[flags]
+ratio_threshold = 1.10
+build_days_threshold = 10
